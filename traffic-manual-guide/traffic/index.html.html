@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คู่มือวินิจฉัยชี้คดีจราจร (162 กรณี) — พ.ร.บ.จราจรทางบก พ.ศ. 2522</title>
+    <link rel="icon" type="image/png" href="assets/police_logo_transparent.png">
+    <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+    <script>
+        try {
+            window.tailwind = window.tailwind || {};
+            tailwind.config = { darkMode: 'class' };
+        } catch (_) {}
+        (function () {
+            try {
+                const saved = localStorage.getItem('cyber_theme_mode') || 'dark';
+                document.documentElement.classList.remove('light', 'dark');
+                document.documentElement.classList.add(saved === 'light' ? 'light' : 'dark');
+            } catch (_) {}
+        })();
+    </script>
+    <style>
+        body {
+            font-family: "Sarabun", "Noto Sans Thai", "Segoe UI", Tahoma, sans-serif;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #fff !important; color: #000 !important; }
+            .case-card { break-inside: avoid; border: 1px solid #cbd5e1 !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+
+    <!-- Top Header -->
+    <header class="no-print sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <img src="assets/police_logo_transparent.png" alt="Logo" class="w-10 h-10 object-contain rounded-lg bg-slate-900/10 dark:bg-white/10 p-1" onerror="this.style.display='none'">
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-amber-400">
+                        คู่มือวินิจฉัยชี้คดีจราจร (162 กรณี)
+                    </h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">
+                        อ้างอิง พ.ร.บ.จราจรทางบก พ.ศ. 2522 • ทิศทางรถชนกันและหลักเกณฑ์ชี้ขาดความผิด
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <a href="/" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+                    ← กลับหน้าหลัก
+                </a>
+                <button id="btnAnimGrid" onclick="toggleGridAnimation()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+                    ▶ เล่นภาพเคลื่อนไหวบนการ์ด
+                </button>
+                <button id="btnLawGuide" onclick="openLawGuide('laws')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white transition">
+                    ⚖️ ข้อกฎหมาย &amp; หลักการขับขี่
+                </button>
+                <button id="btnPrint" onclick="window.print()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+                    พิมพ์ / PDF
+                </button>
+                <button id="btnTheme" onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 hover:bg-amber-600 text-slate-950 transition">
+                    สลับธีม
+                </button>
+            </div>
+        </div>
+
+        <!-- Color Legend + Search Bar -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-3 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-xs">
+                <div class="flex flex-wrap items-center gap-4">
+                    <span class="font-semibold text-slate-600 dark:text-slate-300">คำอธิบายสีรถในแผนภาพ:</span>
+                    <span class="inline-flex items-center gap-1.5 font-medium">
+                        <span class="w-3.5 h-3.5 rounded-sm bg-red-600 inline-block shadow-sm"></span>
+                        คันที่ 1 = ฝ่ายผิด
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 font-medium">
+                        <span class="w-3.5 h-3.5 rounded-sm bg-blue-600 inline-block shadow-sm"></span>
+                        คันที่ 2 = ฝ่ายถูก
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 font-medium">
+                        <span class="w-3.5 h-3.5 rounded-sm bg-green-600 inline-block shadow-sm"></span>
+                        สีเขียวทั้ง 2 คัน = ประมาทร่วม
+                    </span>
+                </div>
+                <div id="resultCount" class="text-xs font-semibold text-amber-600 dark:text-amber-400">
+                    กำลังโหลด...
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                <div class="sm:col-span-6 relative">
+                    <input id="searchInput" type="text" placeholder="ค้นหา: เลขกรณี (เช่น 40), คำสำคัญ (เช่น ย้อนศร, วงเวียน, จยย.), หรือ มาตรา (เช่น ม.71, มาตรา 40)..."
+                        class="w-full pl-9 pr-8 py-2 rounded-xl text-sm bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    <span class="absolute left-3 top-2.5 text-slate-400 text-sm">🔍</span>
+                    <button id="clearSearch" onclick="clearSearchInput()" class="hidden absolute right-2.5 top-2 text-slate-400 hover:text-slate-200 text-sm px-1">✕</button>
+                </div>
+                <div class="sm:col-span-3">
+                    <select id="faultFilter" class="w-full px-3 py-2 rounded-xl text-sm bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        <option value="all">ผลคดี: ทั้งหมด (162 กรณี)</option>
+                        <option value="single">มีฝ่ายผิด / ฝ่ายถูก (145 กรณี)</option>
+                        <option value="joint">ประมาทร่วม (17 กรณี)</option>
+                    </select>
+                </div>
+                <div class="sm:col-span-3">
+                    <select id="sectionFilter" class="w-full px-3 py-2 rounded-xl text-sm bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        <option value="all">มาตรา: ทั้งหมด</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Category Pills -->
+            <div id="categoryTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+        </div>
+    </header>
+
+    <!-- Main Grid -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5">
+        <div id="casesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        <div id="emptyState" class="hidden text-center py-16 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+            <div class="text-4xl mb-2">🚦</div>
+            <p class="text-base font-semibold text-slate-700 dark:text-slate-200">ไม่พบกรณีที่ตรงกับเงื่อนไขการค้นหา</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">ลองล้างตัวกรองหรือค้นหาด้วยคำอื่น เช่น "กลับรถ", "สี่แยก", "มาตรา 40"</p>
+            <button onclick="resetAllFilters()" class="mt-4 px-4 py-2 rounded-xl text-xs font-semibold bg-amber-500 hover:bg-amber-600 text-slate-950 transition">
+                แสดงทั้งหมด 162 กรณี
+            </button>
+        </div>
+    </main>
+
+    <!-- Case Detail Modal -->
+    <div id="caseModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4" onclick="if(event.target===this) closeModal()">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+            <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span id="modalCaseNum" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500 text-slate-950"></span>
+                    <span id="modalCatName" class="text-xs font-semibold text-slate-500 dark:text-slate-400"></span>
+                </div>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-lg px-2">✕</button>
+            </div>
+
+            <div class="p-5 overflow-y-auto space-y-4">
+                <div class="space-y-2">
+                    <div id="modalDiagram" class="w-full"></div>
+                    <!-- Animation Controls -->
+                    <div class="flex flex-wrap items-center gap-2 bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
+                        <button id="btnPlayPause" onclick="toggleModalPlay()" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-600 text-slate-950 transition">
+                            ⏸ หยุดชั่วคราว
+                        </button>
+                        <button onclick="replayModalAnim()" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 transition">
+                            ↺ เล่นซ้ำ
+                        </button>
+                        <button id="btnSpeed" onclick="toggleModalSpeed()" class="px-2 py-1 rounded-lg text-xs font-semibold bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 transition">
+                            1.0x
+                        </button>
+                        <input id="modalScrubber" type="range" min="0" max="100" value="94" oninput="scrubModalAnim(this.value)"
+                            class="flex-1 min-w-[110px] accent-amber-500 cursor-pointer">
+                        <span id="modalPhaseText" class="text-[11px] font-bold text-amber-600 dark:text-amber-400 min-w-[100px] text-right">
+                            กำลังจำลอง...
+                        </span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <span id="modalFaultBadge" class="px-3 py-1 rounded-full text-xs font-bold"></span>
+                    <div id="modalSections" class="flex flex-wrap gap-1.5"></div>
+                </div>
+
+                <div class="bg-slate-50 dark:bg-slate-800/70 rounded-xl p-4 border border-slate-200 dark:border-slate-700">
+                    <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">คำอธิบายเหตุการณ์และหลักวินิจฉัย</div>
+                    <p id="modalDesc" class="text-sm sm:text-base font-medium leading-relaxed text-slate-900 dark:text-slate-100"></p>
+                </div>
+
+                <div class="bg-blue-50/70 dark:bg-blue-950/25 rounded-xl p-4 border border-blue-200 dark:border-blue-800/60 space-y-2.5">
+                    <div class="text-xs font-bold text-blue-800 dark:text-blue-300">🔍 วิเคราะห์เหตุผลความผิด &amp; จุดตรวจพิสูจน์ในที่เกิดเหตุ</div>
+                    <p id="modalFaultReason" class="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed"></p>
+                    <div class="text-xs font-semibold text-blue-700 dark:text-blue-300 pt-1">จุดที่พนักงานสอบสวนตรวจสอบ:</div>
+                    <ul id="modalEvidenceList" class="list-disc pl-5 space-y-1 text-xs text-slate-700 dark:text-slate-300"></ul>
+                </div>
+
+                <div class="bg-amber-50/70 dark:bg-amber-950/25 rounded-xl p-4 border border-amber-200 dark:border-amber-800/60">
+                    <div class="text-xs font-bold text-amber-800 dark:text-amber-300 mb-2">⚖️ คำอธิบายข้อกฎหมายที่เกี่ยวข้อง (พ.ร.บ.จราจรทางบก พ.ศ. 2522)</div>
+                    <div id="modalLawExplanations" class="space-y-2 text-xs sm:text-sm text-slate-800 dark:text-slate-200"></div>
+                </div>
+
+                <div class="bg-emerald-50/70 dark:bg-emerald-950/25 rounded-xl p-4 border border-emerald-200 dark:border-emerald-800/60">
+                    <div class="text-xs font-bold text-emerald-800 dark:text-emerald-300 mb-2">🛡️ หลักการขับขี่ที่ถูกต้องและแนวทางป้องกัน</div>
+                    <ul id="modalDrivingTips" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-800 dark:text-slate-200"></ul>
+                </div>
+
+                <div class="text-xs text-slate-500 dark:text-slate-400 flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <span>* สีแดง = คันที่ 1 (ฝ่ายผิด) | สีน้ำเงิน = คันที่ 2 (ฝ่ายถูก) | สีเขียว = ประมาทร่วม</span>
+                    <button id="btnCopyCite" onclick="copyCitation()" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-semibold transition">
+                        คัดลอกข้อกฎหมาย
+                    </button>
+                </div>
+            </div>
+
+            <div class="px-5 py-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-950/50">
+                <button id="btnPrevCase" onclick="stepModal(-1)" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 transition">
+                    ← กรณีก่อนหน้า
+                </button>
+                <button id="btnNextCase" onclick="stepModal(1)" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 hover:bg-amber-600 text-slate-950 transition">
+                    กรณีถัดไป →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Law & Driving Principles Modal -->
+    <div id="lawGuideModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4" onclick="if(event.target===this) closeLawGuide()">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-3xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <div>
+                    <h2 class="text-base font-bold text-slate-900 dark:text-amber-400">⚖️ รวมข้อกฎหมายจราจร &amp; หลักการขับขี่ที่ถูกต้อง</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">สรุปสาระสำคัญ พ.ร.บ.จราจรทางบก พ.ศ. 2522 และวิธีขับขี่อย่างปลอดภัยทั้ง 14 หมวด</p>
+                </div>
+                <button onclick="closeLawGuide()" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-lg px-2">✕</button>
+            </div>
+
+            <div class="px-5 pt-3 pb-2 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50 dark:bg-slate-950/40">
+                <div class="flex gap-2">
+                    <button id="tabLaws" onclick="switchLawTab('laws')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition">
+                        คำอธิบายมาตรา (33 หัวข้อ)
+                    </button>
+                    <button id="tabTips" onclick="switchLawTab('tips')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">
+                        หลักการขับขี่ที่ถูกต้อง (14 หมวด)
+                    </button>
+                </div>
+                <input id="lawGuideSearch" type="text" placeholder="ค้นหามาตราหรือคำสำคัญ..." oninput="renderLawGuideBody()"
+                    class="px-3 py-1.5 rounded-lg text-xs bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500 w-full sm:w-56">
+            </div>
+
+            <div id="lawGuideBody" class="p-5 overflow-y-auto space-y-3 text-sm"></div>
+        </div>
+    </div>
+
+    <script src="js/traffic-manual-data.js"></script>
+    <script src="js/traffic-manual-diagrams.js"></script>
+    <script src="js/traffic-law-guide.js"></script>
+    <script>
+        let activeCategory = 'all';
+        let filteredCases = [];
+        let currentModalCaseId = null;
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const next = html.classList.contains('dark') ? 'light' : 'dark';
+            html.classList.remove('light', 'dark');
+            html.classList.add(next);
+            try { localStorage.setItem('cyber_theme_mode', next); } catch (_) {}
+        }
+
+        function initFilters() {
+            // Populate category pills
+            const tabsEl = document.getElementById('categoryTabs');
+            const allBtn = `<button onclick="selectCategory('all')" data-cat="all" class="cat-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-amber-500 text-slate-950">ทั้งหมด (162)</button>`;
+            const catBtns = window.TRAFFIC_CATEGORIES.map(cat => {
+                const count = window.TRAFFIC_CASES.filter(c => c.cat === cat.id).length;
+                return `<button onclick="selectCategory('${cat.id}')" data-cat="${cat.id}" class="cat-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700">${cat.short} (${count})</button>`;
+            }).join('');
+            tabsEl.innerHTML = allBtn + catBtns;
+
+            // Populate unique มาตรา dropdown
+            const secSet = new Set();
+            window.TRAFFIC_CASES.forEach(c => {
+                c.sections.forEach(s => {
+                    const m = s.match(/มาตรา\s*\d+/);
+                    if (m) secSet.add(m[0]);
+                });
+            });
+            const sortedSecs = Array.from(secSet).sort((a, b) => {
+                return parseInt(a.replace(/\D/g, ''), 10) - parseInt(b.replace(/\D/g, ''), 10);
+            });
+            const secSel = document.getElementById('sectionFilter');
+            sortedSecs.forEach(sec => {
+                const opt = document.createElement('option');
+                opt.value = sec;
+                opt.textContent = sec;
+                secSel.appendChild(opt);
+            });
+        }
+
+        function selectCategory(catId) {
+            activeCategory = catId;
+            document.querySelectorAll('.cat-pill').forEach(el => {
+                const isActive = el.getAttribute('data-cat') === catId;
+                el.className = isActive
+                    ? 'cat-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-amber-500 text-slate-950'
+                    : 'cat-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700';
+            });
+            applyFilters();
+        }
+
+        function clearSearchInput() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('clearSearch').classList.add('hidden');
+            applyFilters();
+        }
+
+        function resetAllFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('clearSearch').classList.add('hidden');
+            document.getElementById('faultFilter').value = 'all';
+            document.getElementById('sectionFilter').value = 'all';
+            selectCategory('all');
+        }
+
+        function applyFilters() {
+            const q = document.getElementById('searchInput').value.trim().toLowerCase();
+            const fault = document.getElementById('faultFilter').value;
+            const sec = document.getElementById('sectionFilter').value;
+            document.getElementById('clearSearch').classList.toggle('hidden', q.length === 0);
+
+            const qNorm = q.replace(/^ม\./, 'มาตรา ');
+
+            filteredCases = window.TRAFFIC_CASES.filter(c => {
+                if (activeCategory !== 'all' && c.cat !== activeCategory) return false;
+                if (fault !== 'all' && c.fault !== fault) return false;
+                if (sec !== 'all' && !c.sections.some(s => s.includes(sec))) return false;
+                if (q) {
+                    const catObj = window.TRAFFIC_CATEGORIES.find(x => x.id === c.cat);
+                    const haystack = `${c.id} กรณีที่ ${c.id} ${c.desc} ${c.sections.join(' ')} ${catObj ? catObj.name : ''}`.toLowerCase();
+                    if (!haystack.includes(q) && !haystack.includes(qNorm)) return false;
+                }
+                return true;
+            });
+
+            renderCases();
+        }
+
+        function renderCases() {
+            const grid = document.getElementById('casesGrid');
+            const empty = document.getElementById('emptyState');
+            const countEl = document.getElementById('resultCount');
+
+            countEl.textContent = `แสดง ${filteredCases.length} จาก ${window.TRAFFIC_CASES.length} กรณี`;
+
+            if (filteredCases.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            grid.innerHTML = filteredCases.map(c => {
+                const catObj = window.TRAFFIC_CATEGORIES.find(x => x.id === c.cat);
+                const faultBadge = c.fault === 'joint'
+                    ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300 border border-green-300 dark:border-green-700">ประมาทร่วม</span>`
+                    : `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300 border border-red-300 dark:border-red-800">มีฝ่ายผิด/ถูก</span>`;
+
+                const secBadges = c.sections.map(s =>
+                    `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-300/70 dark:border-amber-700/60">${s}</span>`
+                ).join('');
+
+                return `
+                <article onclick="openModal(${c.id})" class="case-card cursor-pointer group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-amber-500 dark:hover:border-amber-500 shadow-sm hover:shadow-md transition p-3.5 flex flex-col gap-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="shrink-0 px-2 py-0.5 rounded-lg text-xs font-extrabold bg-slate-900 text-white dark:bg-amber-500 dark:text-slate-950">#${c.id}</span>
+                            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">${catObj ? catObj.short : ''}</span>
+                        </div>
+                        ${faultBadge}
+                    </div>
+
+                    <div class="overflow-hidden rounded-lg card-diagram-slot" data-case-id="${c.id}">
+                        ${window.renderTrafficDiagram(c, '', 0.94, true)}
+                    </div>
+
+                    <p class="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200 leading-snug line-clamp-3 flex-1">
+                        ${c.desc}
+                    </p>
+
+                    <div class="flex flex-wrap gap-1 pt-1 border-t border-slate-100 dark:border-slate-800/80">
+                        ${secBadges}
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        let modalAnimPlaying = false;
+        let modalAnimProgress = 0;
+        let modalAnimSpeed = 1.0;
+        let modalAnimRaf = null;
+        let modalLastTime = 0;
+
+        let gridAnimPlaying = false;
+        let gridAnimProgress = 0;
+        let gridAnimTimer = null;
+
+        function phaseLabel(p) {
+            if (p < 0.35) return '1. เตรียมเคลื่อนที่';
+            if (p < 0.78) return '2. เปลี่ยนทิศทาง/เข้าจุดเสี่ยง';
+            return '3. จุดปะทะ (Collision)';
+        }
+
+        function updateModalFrame() {
+            const c = window.TRAFFIC_CASES.find(x => x.id === currentModalCaseId);
+            if (!c) return;
+            const blinkOn = Math.floor(modalAnimProgress * 12) % 2 === 0;
+            document.getElementById('modalDiagram').innerHTML = window.renderTrafficDiagram(c, '', modalAnimProgress, blinkOn);
+            document.getElementById('modalScrubber').value = Math.round(modalAnimProgress * 100);
+            document.getElementById('modalPhaseText').textContent = phaseLabel(modalAnimProgress);
+        }
+
+        function modalAnimTick(ts) {
+            if (!modalAnimPlaying) return;
+            if (!modalLastTime) modalLastTime = ts;
+            const dt = (ts - modalLastTime) / 1000;
+            modalLastTime = ts;
+            modalAnimProgress += dt * 0.32 * modalAnimSpeed;
+            if (modalAnimProgress > 1.15) modalAnimProgress = 0;
+            const clamped = Math.min(1, modalAnimProgress);
+            const blinkOn = Math.floor(ts / 250) % 2 === 0;
+            const c = window.TRAFFIC_CASES.find(x => x.id === currentModalCaseId);
+            if (c) {
+                document.getElementById('modalDiagram').innerHTML = window.renderTrafficDiagram(c, '', clamped, blinkOn);
+                document.getElementById('modalScrubber').value = Math.round(clamped * 100);
+                document.getElementById('modalPhaseText').textContent = phaseLabel(clamped);
+            }
+            modalAnimRaf = requestAnimationFrame(modalAnimTick);
+        }
+
+        function startModalAnim() {
+            stopModalAnim();
+            modalAnimProgress = 0;
+            modalAnimPlaying = true;
+            modalLastTime = 0;
+            document.getElementById('btnPlayPause').textContent = '⏸ หยุดชั่วคราว';
+            modalAnimRaf = requestAnimationFrame(modalAnimTick);
+        }
+
+        function stopModalAnim() {
+            modalAnimPlaying = false;
+            if (modalAnimRaf) { cancelAnimationFrame(modalAnimRaf); modalAnimRaf = null; }
+        }
+
+        function toggleModalPlay() {
+            if (modalAnimPlaying) {
+                stopModalAnim();
+                document.getElementById('btnPlayPause').textContent = '▶ เล่นต่อ';
+            } else {
+                modalAnimPlaying = true;
+                modalLastTime = 0;
+                document.getElementById('btnPlayPause').textContent = '⏸ หยุดชั่วคราว';
+                modalAnimRaf = requestAnimationFrame(modalAnimTick);
+            }
+        }
+
+        function replayModalAnim() {
+            startModalAnim();
+        }
+
+        function toggleModalSpeed() {
+            modalAnimSpeed = modalAnimSpeed === 1.0 ? 0.5 : 1.0;
+            document.getElementById('btnSpeed').textContent = modalAnimSpeed.toFixed(1) + 'x';
+        }
+
+        function scrubModalAnim(val) {
+            stopModalAnim();
+            document.getElementById('btnPlayPause').textContent = '▶ เล่นต่อ';
+            modalAnimProgress = Math.max(0, Math.min(1, parseInt(val, 10) / 100));
+            updateModalFrame();
+        }
+
+        function toggleGridAnimation() {
+            gridAnimPlaying = !gridAnimPlaying;
+            const btn = document.getElementById('btnAnimGrid');
+            if (gridAnimPlaying) {
+                btn.textContent = '⏸ หยุดภาพเคลื่อนไหวบนการ์ด';
+                btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white transition';
+                gridAnimProgress = 0;
+                gridAnimTimer = setInterval(() => {
+                    gridAnimProgress += 0.045;
+                    if (gridAnimProgress > 1.15) gridAnimProgress = 0;
+                    const p = Math.min(1, gridAnimProgress);
+                    const blinkOn = Math.floor(gridAnimProgress * 14) % 2 === 0;
+                    const vh = window.innerHeight || 800;
+                    document.querySelectorAll('.card-diagram-slot').forEach(slot => {
+                        const rect = slot.getBoundingClientRect();
+                        if (rect.bottom >= -60 && rect.top <= vh + 60) {
+                            const cid = parseInt(slot.getAttribute('data-case-id'), 10);
+                            const cObj = window.TRAFFIC_CASES.find(x => x.id === cid);
+                            if (cObj) slot.innerHTML = window.renderTrafficDiagram(cObj, '', p, blinkOn);
+                        }
+                    });
+                }, 90);
+            } else {
+                btn.textContent = '▶ เล่นภาพเคลื่อนไหวบนการ์ด';
+                btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition';
+                if (gridAnimTimer) { clearInterval(gridAnimTimer); gridAnimTimer = null; }
+                document.querySelectorAll('.card-diagram-slot').forEach(slot => {
+                    const cid = parseInt(slot.getAttribute('data-case-id'), 10);
+                    const cObj = window.TRAFFIC_CASES.find(x => x.id === cid);
+                    if (cObj) slot.innerHTML = window.renderTrafficDiagram(cObj, '', 0.94, true);
+                });
+            }
+        }
+
+        function openModal(caseId) {
+            const c = window.TRAFFIC_CASES.find(x => x.id === caseId);
+            if (!c) return;
+            currentModalCaseId = caseId;
+            const catObj = window.TRAFFIC_CATEGORIES.find(x => x.id === c.cat);
+
+            document.getElementById('modalCaseNum').textContent = `กรณีที่ ${c.id}`;
+            document.getElementById('modalCatName').textContent = catObj ? catObj.name : '';
+            document.getElementById('modalDesc').textContent = c.desc;
+
+            // Detailed fault analysis & investigation evidence
+            if (window.analyzeTrafficCase) {
+                const analysis = window.analyzeTrafficCase(c);
+                document.getElementById('modalFaultReason').textContent = analysis.faultReason;
+                document.getElementById('modalEvidenceList').innerHTML = analysis.evidenceFocus.map(e => `<li>${e}</li>`).join('');
+            }
+
+            const badge = document.getElementById('modalFaultBadge');
+            if (c.fault === 'joint') {
+                badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300 border border-green-300 dark:border-green-700';
+                badge.textContent = 'ผลวินิจฉัย: ประมาทร่วม (สีเขียวทั้ง 2 คัน)';
+            } else {
+                badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300 border border-red-300 dark:border-red-800';
+                badge.textContent = 'ผลวินิจฉัย: สีแดง = ฝ่ายผิด / สีน้ำเงิน = ฝ่ายถูก';
+            }
+
+            document.getElementById('modalSections').innerHTML = c.sections.map(s =>
+                `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-300 dark:border-amber-700">${s}</span>`
+            ).join('');
+
+            // Render legal section explanations
+            const lawBox = document.getElementById('modalLawExplanations');
+            const seenLaws = new Set();
+            const lawItems = [];
+            c.sections.forEach(sec => {
+                const info = window.lookupTrafficLaw ? window.lookupTrafficLaw(sec) : null;
+                if (info && !seenLaws.has(info.title)) {
+                    seenLaws.add(info.title);
+                    lawItems.push(`<div class="bg-white/80 dark:bg-slate-900/70 rounded-lg p-2.5 border border-amber-200/70 dark:border-amber-800/40">
+                        <div class="font-bold text-amber-900 dark:text-amber-300">${info.title}</div>
+                        <div class="text-slate-700 dark:text-slate-300 mt-0.5 leading-relaxed">${info.summary}</div>
+                    </div>`);
+                }
+            });
+            lawBox.innerHTML = lawItems.length ? lawItems.join('') : '<div class="text-slate-500">ดูรายละเอียดมาตราในคู่มือหลัก</div>';
+
+            // Render driving tips for this category
+            const tips = (window.TRAFFIC_DRIVING_TIPS && window.TRAFFIC_DRIVING_TIPS[c.cat]) || [];
+            document.getElementById('modalDrivingTips').innerHTML = tips.map(t => `<li>${t}</li>`).join('');
+
+            const idx = filteredCases.findIndex(x => x.id === caseId);
+            document.getElementById('btnPrevCase').disabled = idx <= 0;
+            document.getElementById('btnNextCase').disabled = idx < 0 || idx >= filteredCases.length - 1;
+
+            const modal = document.getElementById('caseModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            startModalAnim();
+        }
+
+        function closeModal() {
+            stopModalAnim();
+            const modal = document.getElementById('caseModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function stepModal(dir) {
+            const idx = filteredCases.findIndex(x => x.id === currentModalCaseId);
+            if (idx < 0) return;
+            const next = filteredCases[idx + dir];
+            if (next) openModal(next.id);
+        }
+
+        function copyCitation() {
+            const c = window.TRAFFIC_CASES.find(x => x.id === currentModalCaseId);
+            if (!c) return;
+            const text = `กรณีที่ ${c.id}: ${c.desc} (${c.sections.join(', ')} พ.ร.บ.จราจรทางบก พ.ศ. 2522)`;
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.getElementById('btnCopyCite');
+                const old = btn.textContent;
+                btn.textContent = 'คัดลอกแล้ว ✓';
+                setTimeout(() => { btn.textContent = old; }, 1500);
+            });
+        }
+
+        let activeLawTab = 'laws';
+
+        function openLawGuide(tab = 'laws') {
+            activeLawTab = tab;
+            const modal = document.getElementById('lawGuideModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            switchLawTab(tab);
+        }
+
+        function closeLawGuide() {
+            const modal = document.getElementById('lawGuideModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function switchLawTab(tab) {
+            activeLawTab = tab;
+            const btnL = document.getElementById('tabLaws');
+            const btnT = document.getElementById('tabTips');
+            btnL.className = tab === 'laws'
+                ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition'
+                : 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition';
+            btnT.className = tab === 'tips'
+                ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition'
+                : 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition';
+            renderLawGuideBody();
+        }
+
+        function renderLawGuideBody() {
+            const body = document.getElementById('lawGuideBody');
+            const q = (document.getElementById('lawGuideSearch').value || '').trim().toLowerCase();
+            if (activeLawTab === 'laws') {
+                const entries = Object.values(window.TRAFFIC_LAW_SECTIONS || {}).filter(item =>
+                    !q || item.title.toLowerCase().includes(q) || item.summary.toLowerCase().includes(q)
+                );
+                body.innerHTML = entries.length ? entries.map(item => `
+                    <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                        <div class="font-bold text-amber-700 dark:text-amber-400 text-sm">${item.title}</div>
+                        <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 mt-1 leading-relaxed">${item.summary}</p>
+                    </div>
+                `).join('') : '<div class="text-center text-slate-500 py-8">ไม่พบมาตราที่ค้นหา</div>';
+            } else {
+                const cats = (window.TRAFFIC_CATEGORIES || []).filter(cat => {
+                    const tips = (window.TRAFFIC_DRIVING_TIPS && window.TRAFFIC_DRIVING_TIPS[cat.id]) || [];
+                    return !q || cat.name.toLowerCase().includes(q) || tips.some(t => t.toLowerCase().includes(q));
+                });
+                body.innerHTML = cats.length ? cats.map(cat => {
+                    const tips = (window.TRAFFIC_DRIVING_TIPS && window.TRAFFIC_DRIVING_TIPS[cat.id]) || [];
+                    return `<div class="p-3.5 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-800/50">
+                        <div class="font-bold text-emerald-800 dark:text-emerald-300 text-sm mb-1.5">${cat.name} (กรณีที่ ${cat.range})</div>
+                        <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+                            ${tips.map(t => `<li>${t}</li>`).join('')}
+                        </ul>
+                    </div>`;
+                }).join('') : '<div class="text-center text-slate-500 py-8">ไม่พบหมวดที่ค้นหา</div>';
+            }
+        }
+
+        document.getElementById('searchInput').addEventListener('input', applyFilters);
+        document.getElementById('faultFilter').addEventListener('change', applyFilters);
+        document.getElementById('sectionFilter').addEventListener('change', applyFilters);
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') { closeModal(); closeLawGuide(); }
+            if (currentModalCaseId && !document.getElementById('caseModal').classList.contains('hidden')) {
+                if (e.key === 'ArrowLeft') stepModal(-1);
+                if (e.key === 'ArrowRight') stepModal(1);
+            }
+        });
+
+        initFilters();
+        applyFilters();
+    </script>
+</body>
+</html>
